@@ -12,7 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug --stacktrace
+      - name: Build
+        run: |
+          gradle assembleDebug > log.txt 2>&1 || { grep -A15 -E "What went wrong|^e: " log.txt; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-apk
